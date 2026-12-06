@@ -1,31 +1,30 @@
 #ifndef SRC_MATRIXES_H
 #define SRC_MATRIXES_H
+
 #include <iostream>
-#include <vector>
-using namespace std;
+#include <memory>
 
 class MATRIX {
-    int CSize;
-    int RSize;
-    std::vector<int> data;
+    int n;
+    int cap;
+    std::unique_ptr<int[]> data;
+
+    int idx(int r, int c) const { return r * n + c; }
 
 public:
-    MATRIX() : CSize(0), RSize(0) {}
-    explicit MATRIX(int n) { Allocate(n);}
-    explicit MATRIX(int n, const int* t) {
-        Allocate(n); if (t != nullptr) for (int i = 0; i < n * n; ++i) data[i] = t[i];
-    }
-
-    explicit MATRIX(MATRIX& m) : CSize(m.CSize), RSize(m.RSize), data(m.data) {}
-    MATRIX(const MATRIX& m) : CSize(m.CSize), RSize(m.RSize), data(m.data) {}
+    MATRIX() : n(0), cap(0), data(nullptr) {}
+    explicit MATRIX(int size);
+    explicit MATRIX(int size, const int* t);
+    MATRIX(MATRIX& m);
+    MATRIX(const MATRIX& m);
     ~MATRIX() = default;
 
-
-    MATRIX& Allocate(int n);
+    MATRIX& Allocate(int size);
     MATRIX& Insert(int x, int y, int val);
     int Show(int x, int y);
     MATRIX& Reverse();
     MATRIX& Randomize();
+    MATRIX& Randomize(int x);
     MATRIX& Diagonal(int* t);
     MATRIX& DiagonalK(int k, int* t);
     MATRIX& Columns(int x, int* t);
@@ -52,7 +51,7 @@ public:
     MATRIX& operator*=(int a);
 
     MATRIX& operator()(double d);
-    friend std::ostream& operator<<(std::ostream& o, MATRIX& m); // Print matrix
+    friend std::ostream& operator<<(std::ostream& o, MATRIX& m);
 
     bool operator==(const MATRIX& m) const;
     bool operator>(const MATRIX& m) const;
