@@ -1,0 +1,748 @@
+\doxysection{MATRIX Class Reference}
+\label{class_m_a_t_r_i_x}\index{MATRIX@{MATRIX}}
+
+
+Klasa reprezentująca kwadratową macierz liczb całkowitych.  
+
+
+
+
+{\ttfamily \+\#include $<$Matrixes.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\textbf{ MATRIX} ()
+\begin{DoxyCompactList}\small\item\em Tworzy pustą macierz. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} (int size)
+\begin{DoxyCompactList}\small\item\em Tworzy macierz zerową. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} (int size, const int $\ast$t)
+\begin{DoxyCompactList}\small\item\em Tworzy macierz z podanej tablicy. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} (\textbf{ MATRIX} \&m)
+\begin{DoxyCompactList}\small\item\em Tworzy niezależną kopię macierzy. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} (const \textbf{ MATRIX} \&m)
+\begin{DoxyCompactList}\small\item\em Tworzy niezależną kopię macierzy. \end{DoxyCompactList}\item 
+\textbf{ $\sim$\+MATRIX} ()=default
+\begin{DoxyCompactList}\small\item\em Niszczy obiekt i zwalnia jego pamięć. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ Allocate} (int size)
+\begin{DoxyCompactList}\small\item\em Ustawia wymiar macierzy i zeruje aktywne elementy. Wykorzystuje istniejącą pamięć, jeśli wystarcza. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ Insert} (int x, int y, int val)
+\begin{DoxyCompactList}\small\item\em Zapisuje element; nieprawidłowe indeksy są ignorowane. \end{DoxyCompactList}\item 
+int \textbf{ Show} (int x, int y)
+\begin{DoxyCompactList}\small\item\em Odczytuje element macierzy. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ Reverse} ()
+\begin{DoxyCompactList}\small\item\em Wykonuje transpozycję macierzy. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ Randomize} ()
+\begin{DoxyCompactList}\small\item\em Wypełnia macierz losowymi wartościami od 0 do 9. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ Randomize} (int x)
+\begin{DoxyCompactList}\small\item\em Zeruje macierz i losuje wartości od 0 do 9 na różnych pozycjach. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ Diagonal} (int $\ast$t)
+\begin{DoxyCompactList}\small\item\em Zeruje macierz i wypełnia główną przekątną. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ DiagonalK} (int k, int $\ast$t)
+\begin{DoxyCompactList}\small\item\em Zeruje macierz i wypełnia przesuniętą przekątną. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ Columns} (int x, int $\ast$t)
+\begin{DoxyCompactList}\small\item\em Wypełnia wybraną kolumnę. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ Row} (int y, int $\ast$t)
+\begin{DoxyCompactList}\small\item\em Wypełnia wybrany wiersz. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ Diagonal} ()
+\begin{DoxyCompactList}\small\item\em Tworzy macierz jednostkową. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ Un\+Diagonal} ()
+\begin{DoxyCompactList}\small\item\em Wstawia jedynki powyżej głównej przekątnej, a poza nimi zera. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ Sub\+Diagonal} ()
+\begin{DoxyCompactList}\small\item\em Wstawia jedynki poniżej głównej przekątnej, a poza nimi zera. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ Checkerboard} ()
+\begin{DoxyCompactList}\small\item\em Wypełnia macierz naprzemiennie zerami i jedynkami. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ operator+} (\textbf{ MATRIX} \&m)
+\begin{DoxyCompactList}\small\item\em Dodaje drugą macierz do bieżącej. Przy różnych wymiarach nie zmienia danych. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ operator$\ast$} (\textbf{ MATRIX} \&m)
+\begin{DoxyCompactList}\small\item\em Mnoży bieżącą macierz przez drugą. Przy różnych wymiarach nie zmienia danych. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ operator+} (int a)
+\begin{DoxyCompactList}\small\item\em Dodaje wartość do każdego elementu. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ operator$\ast$} (int a)
+\begin{DoxyCompactList}\small\item\em Mnoży każdy element przez podaną wartość. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ operator-\/} (int a)
+\begin{DoxyCompactList}\small\item\em Odejmuje wartość od każdego elementu. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ operator++} (int)
+\begin{DoxyCompactList}\small\item\em Zwiększa każdy element o 1 (operator przyrostkowy). \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ operator-\/-\/} (int)
+\begin{DoxyCompactList}\small\item\em Zmniejsza każdy element o 1 (operator przyrostkowy). \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ operator+=} (int a)
+\begin{DoxyCompactList}\small\item\em Dodaje wartość do każdego elementu. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ operator-\/=} (int a)
+\begin{DoxyCompactList}\small\item\em Odejmuje wartość od każdego elementu. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ operator$\ast$=} (int a)
+\begin{DoxyCompactList}\small\item\em Mnoży każdy element przez podaną wartość. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \& \textbf{ operator()} (double d)
+\begin{DoxyCompactList}\small\item\em Dodaje do każdego elementu wartość po konwersji na int. \end{DoxyCompactList}\item 
+bool \textbf{ operator==} (const \textbf{ MATRIX} \&m) const
+\begin{DoxyCompactList}\small\item\em Sprawdza równość odpowiadających sobie elementów. \end{DoxyCompactList}\item 
+bool \textbf{ operator$>$} (const \textbf{ MATRIX} \&m) const
+\begin{DoxyCompactList}\small\item\em Sprawdza, czy wszystkie elementy są większe od odpowiadających im elementów drugiej macierzy. \end{DoxyCompactList}\item 
+bool \textbf{ operator$<$} (const \textbf{ MATRIX} \&m) const
+\begin{DoxyCompactList}\small\item\em Sprawdza, czy wszystkie elementy są mniejsze od odpowiadających im elementów drugiej macierzy. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+\textbf{ MATRIX} \textbf{ operator+} (int a, \textbf{ MATRIX} \&m)
+\begin{DoxyCompactList}\small\item\em Dodaje wartość do kopii macierzy. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \textbf{ operator$\ast$} (int a, \textbf{ MATRIX} \&m)
+\begin{DoxyCompactList}\small\item\em Mnoży wartość przez każdy element kopii macierzy. \end{DoxyCompactList}\item 
+\textbf{ MATRIX} \textbf{ operator-\/} (int a, \textbf{ MATRIX} \&m)
+\begin{DoxyCompactList}\small\item\em Odejmuje każdy element macierzy od podanej wartości. \end{DoxyCompactList}\item 
+std::\+ostream \& \textbf{ operator$<$$<$} (std::\+ostream \&o, \textbf{ MATRIX} \&m)
+\begin{DoxyCompactList}\small\item\em Wypisuje macierz do strumienia, wiersz po wierszu. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \textbf{ 11} of file \textbf{ Matrixes.\+h}.
+
+
+
+\label{class_m_a_t_r_i_x_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\index{MATRIX@{MATRIX}!MATRIX@{MATRIX}}
+\index{MATRIX@{MATRIX}!MATRIX@{MATRIX}}
+\doxysubsubsection{MATRIX()\hspace{0.1cm}{\footnotesize\ttfamily [1/5]}}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_ab260a4fa0801ed482e4c6cc8119951b0} 
+MATRIX::\+\+MATRIX (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Definition at line \textbf{ 28} of file \textbf{ Matrixes.\+h}.
+
+\index{MATRIX@{MATRIX}!MATRIX@{MATRIX}}
+\index{MATRIX@{MATRIX}!MATRIX@{MATRIX}}
+\doxysubsubsection{MATRIX()\hspace{0.1cm}{\footnotesize\ttfamily [2/5]}}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a476c9941f9a32f441581f73f34eb4535} 
+MATRIX::\+\+MATRIX (\begin{DoxyParamCaption}\item[{int}]{size}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+\begin{DoxyParams}{Parameters}
+{\em size} & Wymiar macierzy. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \textbf{ 12} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!MATRIX@{MATRIX}}
+\index{MATRIX@{MATRIX}!MATRIX@{MATRIX}}
+\doxysubsubsection{MATRIX()\hspace{0.1cm}{\footnotesize\ttfamily [3/5]}}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_abd5c417b612f90dd36c233b53f7b3fb9} 
+MATRIX::\+\+MATRIX (\begin{DoxyParamCaption}\item[{int}]{size}{, }\item[{const int $\ast$}]{t}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+\begin{DoxyParams}{Parameters}
+{\em size} & Wymiar macierzy. \\
+\hline
+{\em t} & Tablica co najmniej size $\ast$ size elementów lub nullptr. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \textbf{ 16} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!MATRIX@{MATRIX}}
+\index{MATRIX@{MATRIX}!MATRIX@{MATRIX}}
+\doxysubsubsection{MATRIX()\hspace{0.1cm}{\footnotesize\ttfamily [4/5]}}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a857ae864eb61997acd39a8bcdc1aa214} 
+MATRIX::\+\+MATRIX (\begin{DoxyParamCaption}\item[{\textbf{ MATRIX} \&}]{m}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Macierz źródłowa. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \textbf{ 21} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!MATRIX@{MATRIX}}
+\index{MATRIX@{MATRIX}!MATRIX@{MATRIX}}
+\doxysubsubsection{MATRIX()\hspace{0.1cm}{\footnotesize\ttfamily [5/5]}}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a116129be3e32ff147db002828b480290} 
+MATRIX::\+\+MATRIX (\begin{DoxyParamCaption}\item[{const \textbf{ MATRIX} \&}]{m}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Macierz źródłowa. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \textbf{ 28} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!````~MATRIX@{$\sim$MATRIX}}
+\index{````~MATRIX@{$\sim$MATRIX}!MATRIX@{MATRIX}}
+\doxysubsubsection{$\sim$MATRIX()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a1992a2e28907aeae41dacae2fc81019a} 
+MATRIX::\+$\sim$\+MATRIX (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+\label{class_m_a_t_r_i_x_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\index{MATRIX@{MATRIX}!Allocate@{Allocate}}
+\index{Allocate@{Allocate}!MATRIX@{MATRIX}}
+\doxysubsubsection{Allocate()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a23cd482006a1e96a72d7ba7c87e991ab} 
+\textbf{ MATRIX} \& MATRIX::\+\+Allocate (\begin{DoxyParamCaption}\item[{int}]{size}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em size} & Wymiar macierzy; wartości ujemne traktowane są jako zero. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 35} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!Checkerboard@{Checkerboard}}
+\index{Checkerboard@{Checkerboard}!MATRIX@{MATRIX}}
+\doxysubsubsection{Checkerboard()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_adab1a371ca5c506c85caec56dea31579} 
+\textbf{ MATRIX} \& MATRIX::\+\+Checkerboard (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 148} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!Columns@{Columns}}
+\index{Columns@{Columns}!MATRIX@{MATRIX}}
+\doxysubsubsection{Columns()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a99ad06535391a7db52fc2dd4a6e46727} 
+\textbf{ MATRIX} \& MATRIX::\+\+Columns (\begin{DoxyParamCaption}\item[{int}]{x}{, }\item[{int $\ast$}]{t}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Numer kolumny. \\
+\hline
+{\em t} & Tablica co najmniej n wartości. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 115} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!Diagonal@{Diagonal}}
+\index{Diagonal@{Diagonal}!MATRIX@{MATRIX}}
+\doxysubsubsection{Diagonal()\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_ae253ae65e77d6341f381bea9c9b7f0b1} 
+\textbf{ MATRIX} \& MATRIX::\+\+Diagonal (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 127} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!Diagonal@{Diagonal}}
+\index{Diagonal@{Diagonal}!MATRIX@{MATRIX}}
+\doxysubsubsection{Diagonal()\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a7d3632b9b1d266f9bb7280f7ba8adddd} 
+\textbf{ MATRIX} \& MATRIX::\+\+Diagonal (\begin{DoxyParamCaption}\item[{int $\ast$}]{t}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Tablica co najmniej n wartości. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 97} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!DiagonalK@{DiagonalK}}
+\index{DiagonalK@{DiagonalK}!MATRIX@{MATRIX}}
+\doxysubsubsection{DiagonalK()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a9d8f0c4efcf47d59f8dc4bc9988ea563} 
+\textbf{ MATRIX} \& MATRIX::\+\+DiagonalK (\begin{DoxyParamCaption}\item[{int}]{k}{, }\item[{int $\ast$}]{t}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em k} & Przesunięcie przekątnej (dodatnie powyżej, ujemne poniżej). \\
+\hline
+{\em t} & Tablica wartości o długości co najmniej długości przekątnej. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 104} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!Insert@{Insert}}
+\index{Insert@{Insert}!MATRIX@{MATRIX}}
+\doxysubsubsection{Insert()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_aa987695988e9fdd7ce7fc7f87ca985b7} 
+\textbf{ MATRIX} \& MATRIX::\+\+Insert (\begin{DoxyParamCaption}\item[{int}]{x}{, }\item[{int}]{y}{, }\item[{int}]{val}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Numer wiersza. \\
+\hline
+{\em y} & Numer kolumny. \\
+\hline
+{\em val} & Wartość elementu. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 56} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!operator()@{operator()}}
+\index{operator()@{operator()}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator()()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a1f8f0a875a83599e848d931c9c4b2e50} 
+\textbf{ MATRIX} \& MATRIX::\+operator() (\begin{DoxyParamCaption}\item[{double}]{d}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em d} & Wartość typu double. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 243} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!operator$\ast$@{operator$\ast$}}
+\index{operator$\ast$@{operator$\ast$}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator$\ast$()\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_aa5e0189be4dff3f01c1b67978695ca24} 
+\textbf{ MATRIX} \& MATRIX::\+operator$\ast$ (\begin{DoxyParamCaption}\item[{int}]{a}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Wartość całkowita. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 180} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!operator$\ast$@{operator$\ast$}}
+\index{operator$\ast$@{operator$\ast$}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator$\ast$()\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_ac9d387d639d9f28e2479e28251b79660} 
+\textbf{ MATRIX} \& MATRIX::\+operator$\ast$ (\begin{DoxyParamCaption}\item[{\textbf{ MATRIX} \&}]{m}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Druga macierz. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 161} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!operator$\ast$=@{operator$\ast$=}}
+\index{operator$\ast$=@{operator$\ast$=}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator$\ast$=()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a907a4efc85ec4f0a6ba2bb297b0d5af3} 
+\textbf{ MATRIX} \& MATRIX::\+operator$\ast$= (\begin{DoxyParamCaption}\item[{int}]{a}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Wartość całkowita. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 237} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!operator+@{operator+}}
+\index{operator+@{operator+}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator+()\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a6229924d5352a2879273225e6b66a6dd} 
+\textbf{ MATRIX} \& MATRIX::\+operator+ (\begin{DoxyParamCaption}\item[{int}]{a}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Wartość całkowita. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 174} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!operator+@{operator+}}
+\index{operator+@{operator+}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator+()\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_af3635d3a6c20f8a24f1e1a613f322236} 
+\textbf{ MATRIX} \& MATRIX::\+operator+ (\begin{DoxyParamCaption}\item[{\textbf{ MATRIX} \&}]{m}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Druga macierz. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 155} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!operator++@{operator++}}
+\index{operator++@{operator++}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator++()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a6abcf8cb489936fb58f4da2943544108} 
+\textbf{ MATRIX} \& MATRIX::\+operator++ (\begin{DoxyParamCaption}\item[{int}]{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. Zwraca stan po zmianie. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 213} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!operator+=@{operator+=}}
+\index{operator+=@{operator+=}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator+=()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a7ec6d6882972490ef25c9a25bf602272} 
+\textbf{ MATRIX} \& MATRIX::\+operator+= (\begin{DoxyParamCaption}\item[{int}]{a}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Wartość całkowita. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 225} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!operator-\/@{operator-\/}}
+\index{operator-\/@{operator-\/}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator-\/()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_ac06a7ca368e4e1d87bb015c987bbd48e} 
+\textbf{ MATRIX} \& MATRIX::\+operator-\/ (\begin{DoxyParamCaption}\item[{int}]{a}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Wartość całkowita. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 186} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!operator-\/-\/@{operator-\/-\/}}
+\index{operator-\/-\/@{operator-\/-\/}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator-\/-\/()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a7aae06f3dee258740daf3243c806eb50} 
+\textbf{ MATRIX} \& MATRIX::\+operator-\/-\/ (\begin{DoxyParamCaption}\item[{int}]{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. Zwraca stan po zmianie. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 219} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!operator-\/=@{operator-\/=}}
+\index{operator-\/=@{operator-\/=}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator-\/=()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a2eac8aa73a5f41c5014afca90d6b8187} 
+\textbf{ MATRIX} \& MATRIX::\+operator-\/= (\begin{DoxyParamCaption}\item[{int}]{a}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Wartość całkowita. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 231} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!operator$<$@{operator$<$}}
+\index{operator$<$@{operator$<$}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator$<$()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a1954615adb4996c494fc2949cf1c2e3f} 
+bool MATRIX::\+operator$<$ (\begin{DoxyParamCaption}\item[{const \textbf{ MATRIX} \&}]{m}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Macierz do porównania. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true, jeśli warunek jest spełniony; false przy różnych wymiarach lub braku bufora. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 273} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!operator==@{operator==}}
+\index{operator==@{operator==}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator==()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_ae468c101f8ea23ce07c3b4ef2095cbe8} 
+bool MATRIX::\+operator== (\begin{DoxyParamCaption}\item[{const \textbf{ MATRIX} \&}]{m}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Macierz do porównania. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true, jeśli warunek jest spełniony; false przy różnych wymiarach lub braku bufora. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 261} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!operator$>$@{operator$>$}}
+\index{operator$>$@{operator$>$}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator$>$()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a0c0cb938f0db921d078fc9ba53b4d126} 
+bool MATRIX::\+operator$>$ (\begin{DoxyParamCaption}\item[{const \textbf{ MATRIX} \&}]{m}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Macierz do porównania. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true, jeśli warunek jest spełniony; false przy różnych wymiarach lub braku bufora. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 267} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!Randomize@{Randomize}}
+\index{Randomize@{Randomize}!MATRIX@{MATRIX}}
+\doxysubsubsection{Randomize()\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a43531889493e0dd8408db3bf356fe1bd} 
+\textbf{ MATRIX} \& MATRIX::\+\+Randomize (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 73} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!Randomize@{Randomize}}
+\index{Randomize@{Randomize}!MATRIX@{MATRIX}}
+\doxysubsubsection{Randomize()\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_ad16b02d598aef9cc3f5e6d1c378a576c} 
+\textbf{ MATRIX} \& MATRIX::\+\+Randomize (\begin{DoxyParamCaption}\item[{int}]{x}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Liczba pozycji, ograniczona do liczby elementów macierzy. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 79} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!Reverse@{Reverse}}
+\index{Reverse@{Reverse}!MATRIX@{MATRIX}}
+\doxysubsubsection{Reverse()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_ad317b1773431e40239d860ab6af17aaa} 
+\textbf{ MATRIX} \& MATRIX::\+\+Reverse (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 66} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!Row@{Row}}
+\index{Row@{Row}!MATRIX@{MATRIX}}
+\doxysubsubsection{Row()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_aa259755f0f7fdfffdaf3d60c304b6987} 
+\textbf{ MATRIX} \& MATRIX::\+\+Row (\begin{DoxyParamCaption}\item[{int}]{y}{, }\item[{int $\ast$}]{t}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em y} & Numer wiersza. \\
+\hline
+{\em t} & Tablica co najmniej n wartości. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 121} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!Show@{Show}}
+\index{Show@{Show}!MATRIX@{MATRIX}}
+\doxysubsubsection{Show()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a28b66e06f0567233708c3049e992c4c4} 
+int MATRIX::\+\+Show (\begin{DoxyParamCaption}\item[{int}]{x}{, }\item[{int}]{y}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Numer wiersza. \\
+\hline
+{\em y} & Numer kolumny. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Wartość elementu lub zero przy nieprawidłowym indeksie. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 61} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!SubDiagonal@{SubDiagonal}}
+\index{SubDiagonal@{SubDiagonal}!MATRIX@{MATRIX}}
+\doxysubsubsection{SubDiagonal()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a78e068d7b8907a0ef4bf9a9fc0e031fe} 
+\textbf{ MATRIX} \& MATRIX::\+\+Sub\+Diagonal (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 141} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!UnDiagonal@{UnDiagonal}}
+\index{UnDiagonal@{UnDiagonal}!MATRIX@{MATRIX}}
+\doxysubsubsection{UnDiagonal()}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a26c723afac41433fbb383eb041280cd6} 
+\textbf{ MATRIX} \& MATRIX::\+\+Un\+Diagonal (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 134} of file \textbf{ Matrixes.\+cpp}.
+
+
+
+\label{class_m_a_t_r_i_x_doc-related-members}
+\doxysubsection{Friends And Related Symbol Documentation}
+\index{MATRIX@{MATRIX}!operator$\ast$@{operator$\ast$}}
+\index{operator$\ast$@{operator$\ast$}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator$\ast$}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a7dfc64f2d32dceca9bb45fa9627109db} 
+\textbf{ MATRIX} operator$\ast$ (\begin{DoxyParamCaption}\item[{int}]{a}{, }\item[{\textbf{ MATRIX} \&}]{m}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Wartość całkowita. \\
+\hline
+{\em m} & Macierz źródłowa. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Nowa macierz z wynikiem operacji. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 199} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!operator+@{operator+}}
+\index{operator+@{operator+}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator+}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a749b0319cd6e7a3ca6731acc64236e1a} 
+\textbf{ MATRIX} operator+ (\begin{DoxyParamCaption}\item[{int}]{a}{, }\item[{\textbf{ MATRIX} \&}]{m}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Wartość całkowita. \\
+\hline
+{\em m} & Macierz źródłowa. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Nowa macierz z wynikiem operacji. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 192} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!operator-\/@{operator-\/}}
+\index{operator-\/@{operator-\/}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator-\/}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a45304c8cba80c3420b304179e51bef25} 
+\textbf{ MATRIX} operator-\/ (\begin{DoxyParamCaption}\item[{int}]{a}{, }\item[{\textbf{ MATRIX} \&}]{m}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Wartość całkowita. \\
+\hline
+{\em m} & Macierz źródłowa. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Nowa macierz z wynikiem operacji. 
+\end{DoxyReturn}
+
+
+Definition at line \textbf{ 206} of file \textbf{ Matrixes.\+cpp}.
+
+\index{MATRIX@{MATRIX}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!MATRIX@{MATRIX}}
+\doxysubsubsection{operator$<$$<$}
+{\footnotesize\ttfamily \label{class_m_a_t_r_i_x_a151937708842c773c6409da287c46b8c} 
+std::\+ostream \& operator$<$$<$ (\begin{DoxyParamCaption}\item[{std::\+ostream \&}]{o}{, }\item[{\textbf{ MATRIX} \&}]{m}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+\begin{DoxyParams}{Parameters}
+{\em o} & Strumień wyjściowy. \\
+\hline
+{\em m} & Macierz do wypisania. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do strumienia wyjściowego. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+C:\+/\+\+Users/\+ripja/\+\+Documents/\+[\+Resources] Git\+Hub Stuff/\+\+Advanced Programming C Projects/\+\+PRJ 4 -\/ Matrix Hell/\+src/\textbf{ Matrixes.\+h}\item 
+C:\+/\+\+Users/\+ripja/\+\+Documents/\+[\+Resources] Git\+Hub Stuff/\+\+Advanced Programming C Projects/\+\+PRJ 4 -\/ Matrix Hell/\+src/\textbf{ Matrixes.\+cpp}\end{DoxyCompactItemize}

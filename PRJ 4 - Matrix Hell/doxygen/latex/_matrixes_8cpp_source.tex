@@ -1,0 +1,281 @@
+\doxysection{Matrixes.\+cpp}
+\label{_matrixes_8cpp_source}\index{C:/Users/ripja/Documents/[Resources] GitHub Stuff/Advanced Programming C Projects/PRJ 4 -\/ Matrix Hell/src/Matrixes.cpp@{C:/Users/ripja/Documents/[Resources] GitHub Stuff/Advanced Programming C Projects/PRJ 4 -\/ Matrix Hell/src/Matrixes.cpp}}
+\textbf{ Go to the documentation of this file.}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}Matrixes.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <cstdlib>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <random>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ MATRIX::MATRIX(\textcolor{keywordtype}{int}\ size)\ :\ n(0),\ cap(0),\ data(nullptr)\ \{}
+\DoxyCodeLine{00013\ \ \ \ \ Allocate(size);}
+\DoxyCodeLine{00014\ \}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ MATRIX::MATRIX(\textcolor{keywordtype}{int}\ size,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}*\ t)\ :\ n(0),\ cap(0),\ data(nullptr)\ \{}
+\DoxyCodeLine{00017\ \ \ \ \ Allocate(size);}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordflow}{if}\ (t\ \&\&\ n\ >\ 0)\ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ data[i]\ =\ t[i];}
+\DoxyCodeLine{00019\ \}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ MATRIX::MATRIX(MATRIX\&\ m)\ :\ n(0),\ cap(0),\ data(nullptr)\ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordflow}{if}\ (m.n\ >\ 0\ \&\&\ m.data)\ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ Allocate(m.n);}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ for\ (int\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ data[i]\ =\ m.data[i];}
+\DoxyCodeLine{00025\ \ \ \ \ \}}
+\DoxyCodeLine{00026\ \}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ MATRIX::MATRIX(\textcolor{keyword}{const}\ MATRIX\&\ m)\ :\ n(0),\ cap(0),\ data(nullptr)\ \{}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordflow}{if}\ (m.n\ >\ 0\ \&\&\ m.data)\ \{}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ Allocate(m.n);}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ for\ (int\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ data[i]\ =\ m.data[i];}
+\DoxyCodeLine{00032\ \ \ \ \ \}}
+\DoxyCodeLine{00033\ \}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ MATRIX\&\ MATRIX::Allocate(\textcolor{keywordtype}{int}\ size)\ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordflow}{if}\ (size\ <\ 0)\ size\ =\ 0;}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{comment}{//\ Obliczenie\ wymaganej\ pojemności\ tablicy.}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{int}\ need\ =\ size\ *\ size;}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data)\ \{}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ n\ =\ size;}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ cap\ =\ need;}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (need\ >\ 0)\ data\ =\ make\_unique<int[]>(need);}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ need;\ ++i)\ data[i]\ =\ 0;}
+\DoxyCodeLine{00044\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (need\ >\ cap)\ \{}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ n\ =\ size;}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ cap\ =\ need;}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ data\ =\ make\_unique<int[]>(need);}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ need;\ ++i)\ data[i]\ =\ 0;}
+\DoxyCodeLine{00049\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ n\ =\ size;}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ need;\ ++i)\ data[i]\ =\ 0;}
+\DoxyCodeLine{00052\ \ \ \ \ \}}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00054\ \}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ MATRIX\&\ MATRIX::Insert(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y,\ \textcolor{keywordtype}{int}\ val)\ \{}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordflow}{if}\ (data\ \&\&\ x\ >=\ 0\ \&\&\ x\ <\ n\ \&\&\ y\ >=\ 0\ \&\&\ y\ <\ n)\ data[idx(x,\ y)]\ =\ val;}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00059\ \}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{keywordtype}{int}\ MATRIX::Show(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y)\ \{}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data\ ||\ x\ <\ 0\ ||\ x\ >=\ n\ ||\ y\ <\ 0\ ||\ y\ >=\ n)\ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordflow}{return}\ data[idx(x,\ y)];}
+\DoxyCodeLine{00064\ \}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ MATRIX\&\ MATRIX::Reverse()\ \{}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data\ ||\ n\ <=\ 1)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ r\ =\ 0;\ r\ <\ n;\ ++r)}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ r\ +\ 1;\ c\ <\ n;\ ++c)\ swap(data[idx(r,\ c)],\ data[idx(c,\ r)]);}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00071\ \}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ MATRIX\&\ MATRIX::Randomize()\ \{}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ data[i]\ =\ rand()\ \%\ 10;}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00077\ \}}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ MATRIX\&\ MATRIX::Randomize(\textcolor{keywordtype}{int}\ x)\ \{}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data\ ||\ n\ <=\ 0)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{int}\ total\ =\ n\ *\ n;}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ total;\ ++i)\ data[i]\ =\ 0;}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordflow}{if}\ (x\ <=\ 0)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordflow}{if}\ (x\ >\ total)\ x\ =\ total;}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{comment}{//\ Losowanie\ różnych\ pozycji\ przez\ przetasowanie\ indeksów.}}
+\DoxyCodeLine{00087\ \ \ \ \ vector<int>\ pos(total);}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ total;\ ++i)\ pos[i]\ =\ i;}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ total\ -\/\ 1;\ i\ >\ 0;\ -\/-\/i)\ \{}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ j\ =\ rand()\ \%\ (i\ +\ 1);}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ swap(pos[i],\ pos[j]);}
+\DoxyCodeLine{00092\ \ \ \ \ \}}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ x;\ ++i)\ data[pos[i]]\ =\ rand()\ \%\ 10;}
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00095\ \}}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ MATRIX\&\ MATRIX::Diagonal(\textcolor{keywordtype}{int}*\ t)\ \{}
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data\ ||\ !t\ ||\ n\ <=\ 0)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ data[i]\ =\ 0;}
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n;\ ++i)\ data[idx(i,\ i)]\ =\ t[i];}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00102\ \}}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ MATRIX\&\ MATRIX::DiagonalK(\textcolor{keywordtype}{int}\ k,\ \textcolor{keywordtype}{int}*\ t)\ \{}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data\ ||\ !t\ ||\ n\ <=\ 0)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ data[i]\ =\ 0;}
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{keywordtype}{int}\ p\ =\ 0;}
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ r\ =\ 0;\ r\ <\ n;\ ++r)\ \{}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ c\ =\ r\ +\ k;}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (c\ >=\ 0\ \&\&\ c\ <\ n)\ data[idx(r,\ c)]\ =\ t[p++];}
+\DoxyCodeLine{00111\ \ \ \ \ \}}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00113\ \}}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ MATRIX\&\ MATRIX::Columns(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}*\ t)\ \{}
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data\ ||\ !t\ ||\ x\ <\ 0\ ||\ x\ >=\ n)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ r\ =\ 0;\ r\ <\ n;\ ++r)\ data[idx(r,\ x)]\ =\ t[r];}
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00119\ \}}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ MATRIX\&\ MATRIX::Row(\textcolor{keywordtype}{int}\ y,\ \textcolor{keywordtype}{int}*\ t)\ \{}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data\ ||\ !t\ ||\ y\ <\ 0\ ||\ y\ >=\ n)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <\ n;\ ++c)\ data[idx(y,\ c)]\ =\ t[c];}
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00125\ \}}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ MATRIX\&\ MATRIX::Diagonal()\ \{}
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ r\ =\ 0;\ r\ <\ n;\ ++r)}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <\ n;\ ++c)\ data[idx(r,\ c)]\ =\ (r\ ==\ c)\ ?\ 1\ :\ 0;}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00132\ \}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ MATRIX\&\ MATRIX::UnDiagonal()\ \{}
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ r\ =\ 0;\ r\ <\ n;\ ++r)}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <\ n;\ ++c)\ data[idx(r,\ c)]\ =\ (c\ >\ r)\ ?\ 1\ :\ 0;}
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00139\ \}}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00141\ MATRIX\&\ MATRIX::SubDiagonal()\ \{}
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ r\ =\ 0;\ r\ <\ n;\ ++r)}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <\ n;\ ++c)\ data[idx(r,\ c)]\ =\ (r\ >\ c)\ ?\ 1\ :\ 0;}
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00146\ \}}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ MATRIX\&\ MATRIX::Checkerboard()\ \{}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ r\ =\ 0;\ r\ <\ n;\ ++r)}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <\ n;\ ++c)\ data[idx(r,\ c)]\ =\ ((r\ +\ c)\ \%\ 2\ ==\ 1)\ ?\ 1\ :\ 0;}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00153\ \}}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ MATRIX\&\ MATRIX::operator+(MATRIX\&\ m)\ \{}
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data\ ||\ !m.data\ ||\ n\ !=\ m.n)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ data[i]\ +=\ m.data[i];}
+\DoxyCodeLine{00158\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00159\ \}}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ MATRIX\&\ MATRIX::operator*(MATRIX\&\ m)\ \{}
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data\ ||\ !m.data\ ||\ n\ !=\ m.n\ ||\ n\ <=\ 0)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{comment}{//\ Bufor\ wynikowy\ zapobiega\ nadpisaniu\ danych\ podczas\ mnożenia.}}
+\DoxyCodeLine{00164\ \ \ \ \ unique\_ptr<int[]>\ res\ =\ make\_unique<int[]>(n\ *\ n);}
+\DoxyCodeLine{00165\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ res[i]\ =\ 0;}
+\DoxyCodeLine{00166\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ r\ =\ 0;\ r\ <\ n;\ ++r)}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <\ n;\ ++c)}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ k\ =\ 0;\ k\ <\ n;\ ++k)\ res[idx(r,\ c)]\ +=\ data[idx(r,\ k)]\ *\ m.data[m.idx(k,\ c)];}
+\DoxyCodeLine{00169\ \ \ \ \ data\ =\ move(res);}
+\DoxyCodeLine{00170\ \ \ \ \ cap\ =\ n\ *\ n;}
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00172\ \}}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00174\ MATRIX\&\ MATRIX::operator+(\textcolor{keywordtype}{int}\ a)\ \{}
+\DoxyCodeLine{00175\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00176\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ data[i]\ +=\ a;}
+\DoxyCodeLine{00177\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00178\ \}}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00180\ MATRIX\&\ MATRIX::operator*(\textcolor{keywordtype}{int}\ a)\ \{}
+\DoxyCodeLine{00181\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00182\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ data[i]\ *=\ a;}
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00184\ \}}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ MATRIX\&\ MATRIX::operator-\/(\textcolor{keywordtype}{int}\ a)\ \{}
+\DoxyCodeLine{00187\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00188\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ data[i]\ -\/=\ a;}
+\DoxyCodeLine{00189\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00190\ \}}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00192\ MATRIX\ operator+(\textcolor{keywordtype}{int}\ a,\ MATRIX\&\ m)\ \{}
+\DoxyCodeLine{00193\ \ \ \ \ MATRIX\ r(m);}
+\DoxyCodeLine{00194\ \ \ \ \ \textcolor{keywordflow}{if}\ (!r.data)\ \textcolor{keywordflow}{return}\ r;}
+\DoxyCodeLine{00195\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ r.n\ *\ r.n;\ ++i)\ r.data[i]\ +=\ a;}
+\DoxyCodeLine{00196\ \ \ \ \ \textcolor{keywordflow}{return}\ r;}
+\DoxyCodeLine{00197\ \}}
+\DoxyCodeLine{00198\ }
+\DoxyCodeLine{00199\ MATRIX\ operator*(\textcolor{keywordtype}{int}\ a,\ MATRIX\&\ m)\ \{}
+\DoxyCodeLine{00200\ \ \ \ \ MATRIX\ r(m);}
+\DoxyCodeLine{00201\ \ \ \ \ \textcolor{keywordflow}{if}\ (!r.data)\ \textcolor{keywordflow}{return}\ r;}
+\DoxyCodeLine{00202\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ r.n\ *\ r.n;\ ++i)\ r.data[i]\ *=\ a;}
+\DoxyCodeLine{00203\ \ \ \ \ \textcolor{keywordflow}{return}\ r;}
+\DoxyCodeLine{00204\ \}}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00206\ MATRIX\ operator-\/(\textcolor{keywordtype}{int}\ a,\ MATRIX\&\ m)\ \{}
+\DoxyCodeLine{00207\ \ \ \ \ MATRIX\ r(m);}
+\DoxyCodeLine{00208\ \ \ \ \ \textcolor{keywordflow}{if}\ (!r.data)\ \textcolor{keywordflow}{return}\ r;}
+\DoxyCodeLine{00209\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ r.n\ *\ r.n;\ ++i)\ r.data[i]\ =\ a\ -\/\ r.data[i];}
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{keywordflow}{return}\ r;}
+\DoxyCodeLine{00211\ \}}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00213\ MATRIX\&\ MATRIX::operator++(\textcolor{keywordtype}{int})\ \{}
+\DoxyCodeLine{00214\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00215\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ ++data[i];}
+\DoxyCodeLine{00216\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00217\ \}}
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00219\ MATRIX\&\ MATRIX::operator-\/-\/(\textcolor{keywordtype}{int})\ \{}
+\DoxyCodeLine{00220\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00221\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ -\/-\/data[i];}
+\DoxyCodeLine{00222\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00223\ \}}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00225\ MATRIX\&\ MATRIX::operator+=(\textcolor{keywordtype}{int}\ a)\ \{}
+\DoxyCodeLine{00226\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00227\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ data[i]\ +=\ a;}
+\DoxyCodeLine{00228\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00229\ \}}
+\DoxyCodeLine{00230\ }
+\DoxyCodeLine{00231\ MATRIX\&\ MATRIX::operator-\/=(\textcolor{keywordtype}{int}\ a)\ \{}
+\DoxyCodeLine{00232\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00233\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ data[i]\ -\/=\ a;}
+\DoxyCodeLine{00234\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00235\ \}}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ MATRIX\&\ MATRIX::operator*=(\textcolor{keywordtype}{int}\ a)\ \{}
+\DoxyCodeLine{00238\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00239\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ data[i]\ *=\ a;}
+\DoxyCodeLine{00240\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00241\ \}}
+\DoxyCodeLine{00242\ }
+\DoxyCodeLine{00243\ MATRIX\&\ MATRIX::operator()(\textcolor{keywordtype}{double}\ d)\ \{}
+\DoxyCodeLine{00244\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data)\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00245\ \ \ \ \ \textcolor{comment}{//\ Konwersja\ wartości\ na\ liczbę\ całkowitą.}}
+\DoxyCodeLine{00246\ \ \ \ \ \textcolor{keywordtype}{int}\ p\ =\ (int)d;}
+\DoxyCodeLine{00247\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ data[i]\ +=\ p;}
+\DoxyCodeLine{00248\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00249\ \}}
+\DoxyCodeLine{00250\ }
+\DoxyCodeLine{00251\ ostream\&\ operator<<(ostream\&\ o,\ MATRIX\&\ m)\ \{}
+\DoxyCodeLine{00252\ \ \ \ \ \textcolor{keywordflow}{if}\ (!m.data\ ||\ m.n\ <=\ 0)\ \textcolor{keywordflow}{return}\ o\ <<\ \textcolor{stringliteral}{"{}|\ |\(\backslash\)n"{}};}
+\DoxyCodeLine{00253\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ r\ =\ 0;\ r\ <\ m.n;\ ++r)\ \{}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ o\ <<\ \textcolor{stringliteral}{"{}|\ "{}};}
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ c\ =\ 0;\ c\ <\ m.n;\ ++c)\ o\ <<\ m.data[m.idx(r,\ c)]\ <<\ \textcolor{stringliteral}{"{}\ "{}};}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ o\ <<\ \textcolor{stringliteral}{"{}|\(\backslash\)n"{}};}
+\DoxyCodeLine{00257\ \ \ \ \ \}}
+\DoxyCodeLine{00258\ \ \ \ \ \textcolor{keywordflow}{return}\ o;}
+\DoxyCodeLine{00259\ \}}
+\DoxyCodeLine{00260\ }
+\DoxyCodeLine{00261\ \textcolor{keywordtype}{bool}\ MATRIX::operator==(\textcolor{keyword}{const}\ MATRIX\&\ m)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00262\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data\ ||\ !m.data\ ||\ n\ !=\ m.n)\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00263\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ \textcolor{keywordflow}{if}\ (data[i]\ !=\ m.data[i])\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00264\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00265\ \}}
+\DoxyCodeLine{00266\ }
+\DoxyCodeLine{00267\ \textcolor{keywordtype}{bool}\ MATRIX::operator>(\textcolor{keyword}{const}\ MATRIX\&\ m)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00268\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data\ ||\ !m.data\ ||\ n\ !=\ m.n)\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00269\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ \textcolor{keywordflow}{if}\ (!(data[i]\ >\ m.data[i]))\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00270\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00271\ \}}
+\DoxyCodeLine{00272\ }
+\DoxyCodeLine{00273\ \textcolor{keywordtype}{bool}\ MATRIX::operator<(\textcolor{keyword}{const}\ MATRIX\&\ m)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00274\ \ \ \ \ \textcolor{keywordflow}{if}\ (!data\ ||\ !m.data\ ||\ n\ !=\ m.n)\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00275\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n\ *\ n;\ ++i)\ \textcolor{keywordflow}{if}\ (!(data[i]\ <\ m.data[i]))\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00276\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00277\ \}}
+
+\end{DoxyCode}

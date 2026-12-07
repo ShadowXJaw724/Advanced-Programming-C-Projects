@@ -1,0 +1,132 @@
+\begin{theindex}
+
+  \item {$\sim$MATRIX}
+    \subitem {MATRIX}, 12
+
+  \indexspace
+
+  \item {Allocate}
+    \subitem {MATRIX}, 12
+
+  \indexspace
+
+  \item {C:/Users/ripja/Documents/[Resources] GitHub Stuff/Advanced Programming C Projects/PRJ 4 -\/ Matrix Hell/src Directory Reference}, 
+		7
+  \item {C:/Users/ripja/Documents/[Resources] GitHub Stuff/Advanced Programming C Projects/PRJ 4 -\/ Matrix Hell/src/main.cpp}, 
+		23, 24
+  \item {C:/Users/ripja/Documents/[Resources] GitHub Stuff/Advanced Programming C Projects/PRJ 4 -\/ Matrix Hell/src/Matrixes.cpp}, 
+		26, 28
+  \item {C:/Users/ripja/Documents/[Resources] GitHub Stuff/Advanced Programming C Projects/PRJ 4 -\/ Matrix Hell/src/Matrixes.h}, 
+		31
+  \item {Checkerboard}
+    \subitem {MATRIX}, 12
+  \item {Columns}
+    \subitem {MATRIX}, 12
+
+  \indexspace
+
+  \item {Diagonal}
+    \subitem {MATRIX}, 13
+  \item {DiagonalK}
+    \subitem {MATRIX}, 13
+
+  \indexspace
+
+  \item {Insert}
+    \subitem {MATRIX}, 14
+
+  \indexspace
+
+  \item {main}
+    \subitem {main.cpp}, 23
+  \item {main.cpp}
+    \subitem {main}, 23
+  \item {MATRIX}, 9
+    \subitem {$\sim$MATRIX}, 12
+    \subitem {Allocate}, 12
+    \subitem {Checkerboard}, 12
+    \subitem {Columns}, 12
+    \subitem {Diagonal}, 13
+    \subitem {DiagonalK}, 13
+    \subitem {Insert}, 14
+    \subitem {MATRIX}, 11
+    \subitem {operator$<$}, 18
+    \subitem {operator$<$$<$}, 22
+    \subitem {operator$>$}, 18
+    \subitem {operator$\ast$}, 14, 15, 21
+    \subitem {operator$\ast$=}, 15
+    \subitem {operator()}, 14
+    \subitem {operator+}, 15, 16, 21
+    \subitem {operator++}, 16
+    \subitem {operator+=}, 16
+    \subitem {operator-\/}, 17, 21
+    \subitem {operator-\/-\/}, 17
+    \subitem {operator-\/=}, 17
+    \subitem {operator==}, 18
+    \subitem {Randomize}, 19
+    \subitem {Reverse}, 19
+    \subitem {Row}, 19
+    \subitem {Show}, 20
+    \subitem {SubDiagonal}, 20
+    \subitem {UnDiagonal}, 20
+  \item {Matrixes.cpp}
+    \subitem {operator$<$$<$}, 27
+    \subitem {operator$\ast$}, 26
+    \subitem {operator+}, 26
+    \subitem {operator-\/}, 27
+
+  \indexspace
+
+  \item {operator$<$}
+    \subitem {MATRIX}, 18
+  \item {operator$<$$<$}
+    \subitem {MATRIX}, 22
+    \subitem {Matrixes.cpp}, 27
+  \item {operator$>$}
+    \subitem {MATRIX}, 18
+  \item {operator$\ast$}
+    \subitem {MATRIX}, 14, 15, 21
+    \subitem {Matrixes.cpp}, 26
+  \item {operator$\ast$=}
+    \subitem {MATRIX}, 15
+  \item {operator()}
+    \subitem {MATRIX}, 14
+  \item {operator+}
+    \subitem {MATRIX}, 15, 16, 21
+    \subitem {Matrixes.cpp}, 26
+  \item {operator++}
+    \subitem {MATRIX}, 16
+  \item {operator+=}
+    \subitem {MATRIX}, 16
+  \item {operator-\/}
+    \subitem {MATRIX}, 17, 21
+    \subitem {Matrixes.cpp}, 27
+  \item {operator-\/-\/}
+    \subitem {MATRIX}, 17
+  \item {operator-\/=}
+    \subitem {MATRIX}, 17
+  \item {operator==}
+    \subitem {MATRIX}, 18
+
+  \indexspace
+
+  \item {Randomize}
+    \subitem {MATRIX}, 19
+  \item {Reverse}
+    \subitem {MATRIX}, 19
+  \item {Row}
+    \subitem {MATRIX}, 19
+
+  \indexspace
+
+  \item {Show}
+    \subitem {MATRIX}, 20
+  \item {SubDiagonal}
+    \subitem {MATRIX}, 20
+
+  \indexspace
+
+  \item {UnDiagonal}
+    \subitem {MATRIX}, 20
+
+\end{theindex}

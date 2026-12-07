@@ -1,0 +1,68 @@
+\doxysection{Matrixes.\+h}
+\label{_matrixes_8h_source}\index{C:/Users/ripja/Documents/[Resources] GitHub Stuff/Advanced Programming C Projects/PRJ 4 -\/ Matrix Hell/src/Matrixes.h@{C:/Users/ripja/Documents/[Resources] GitHub Stuff/Advanced Programming C Projects/PRJ 4 -\/ Matrix Hell/src/Matrixes.h}}
+\textbf{ Go to the documentation of this file.}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#ifndef\ SRC\_MATRIXES\_H}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#define\ SRC\_MATRIXES\_H}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }MATRIX\ \{}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keywordtype}{int}\ n;\ }
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{int}\ cap;\ }
+\DoxyCodeLine{00014\ \ \ \ \ std::unique\_ptr<int[]>\ data;\ }
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{int}\ idx(\textcolor{keywordtype}{int}\ r,\ \textcolor{keywordtype}{int}\ c)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ r\ *\ n\ +\ c;\ \}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00028\ \ \ \ \ MATRIX()\ :\ n(0),\ cap(0),\ data(nullptr)\ \{\}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{explicit}\ MATRIX(\textcolor{keywordtype}{int}\ size);}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keyword}{explicit}\ MATRIX(\textcolor{keywordtype}{int}\ size,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}*\ t);}
+\DoxyCodeLine{00044\ \ \ \ \ MATRIX(MATRIX\&\ m);}
+\DoxyCodeLine{00049\ \ \ \ \ MATRIX(\textcolor{keyword}{const}\ MATRIX\&\ m);}
+\DoxyCodeLine{00053\ \ \ \ \ \string~MATRIX()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00060\ \ \ \ \ MATRIX\&\ Allocate(\textcolor{keywordtype}{int}\ size);}
+\DoxyCodeLine{00068\ \ \ \ \ MATRIX\&\ Insert(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y,\ \textcolor{keywordtype}{int}\ val);}
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{int}\ Show(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y);}
+\DoxyCodeLine{00080\ \ \ \ \ MATRIX\&\ Reverse();}
+\DoxyCodeLine{00085\ \ \ \ \ MATRIX\&\ Randomize();}
+\DoxyCodeLine{00091\ \ \ \ \ MATRIX\&\ Randomize(\textcolor{keywordtype}{int}\ x);}
+\DoxyCodeLine{00097\ \ \ \ \ MATRIX\&\ Diagonal(\textcolor{keywordtype}{int}*\ t);}
+\DoxyCodeLine{00104\ \ \ \ \ MATRIX\&\ DiagonalK(\textcolor{keywordtype}{int}\ k,\ \textcolor{keywordtype}{int}*\ t);}
+\DoxyCodeLine{00111\ \ \ \ \ MATRIX\&\ Columns(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}*\ t);}
+\DoxyCodeLine{00118\ \ \ \ \ MATRIX\&\ Row(\textcolor{keywordtype}{int}\ y,\ \textcolor{keywordtype}{int}*\ t);}
+\DoxyCodeLine{00123\ \ \ \ \ MATRIX\&\ Diagonal();}
+\DoxyCodeLine{00128\ \ \ \ \ MATRIX\&\ UnDiagonal();}
+\DoxyCodeLine{00133\ \ \ \ \ MATRIX\&\ SubDiagonal();}
+\DoxyCodeLine{00138\ \ \ \ \ MATRIX\&\ Checkerboard();}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00145\ \ \ \ \ MATRIX\&\ operator+(MATRIX\&\ m);}
+\DoxyCodeLine{00151\ \ \ \ \ MATRIX\&\ operator*(MATRIX\&\ m);}
+\DoxyCodeLine{00157\ \ \ \ \ MATRIX\&\ operator+(\textcolor{keywordtype}{int}\ a);}
+\DoxyCodeLine{00163\ \ \ \ \ MATRIX\&\ operator*(\textcolor{keywordtype}{int}\ a);}
+\DoxyCodeLine{00169\ \ \ \ \ MATRIX\&\ operator-\/(\textcolor{keywordtype}{int}\ a);}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00177\ \ \ \ \ \textcolor{keyword}{friend}\ MATRIX\ operator+(\textcolor{keywordtype}{int}\ a,\ MATRIX\&\ m);}
+\DoxyCodeLine{00184\ \ \ \ \ \textcolor{keyword}{friend}\ MATRIX\ operator*(\textcolor{keywordtype}{int}\ a,\ MATRIX\&\ m);}
+\DoxyCodeLine{00191\ \ \ \ \ \textcolor{keyword}{friend}\ MATRIX\ operator-\/(\textcolor{keywordtype}{int}\ a,\ MATRIX\&\ m);}
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00197\ \ \ \ \ MATRIX\&\ operator++(\textcolor{keywordtype}{int});}
+\DoxyCodeLine{00202\ \ \ \ \ MATRIX\&\ operator-\/-\/(\textcolor{keywordtype}{int});}
+\DoxyCodeLine{00208\ \ \ \ \ MATRIX\&\ operator+=(\textcolor{keywordtype}{int}\ a);}
+\DoxyCodeLine{00214\ \ \ \ \ MATRIX\&\ operator-\/=(\textcolor{keywordtype}{int}\ a);}
+\DoxyCodeLine{00220\ \ \ \ \ MATRIX\&\ operator*=(\textcolor{keywordtype}{int}\ a);}
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00227\ \ \ \ \ MATRIX\&\ operator()(\textcolor{keywordtype}{double}\ d);}
+\DoxyCodeLine{00234\ \ \ \ \ \textcolor{keyword}{friend}\ std::ostream\&\ operator<<(std::ostream\&\ o,\ MATRIX\&\ m);}
+\DoxyCodeLine{00235\ }
+\DoxyCodeLine{00241\ \ \ \ \ \textcolor{keywordtype}{bool}\ operator==(\textcolor{keyword}{const}\ MATRIX\&\ m)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00247\ \ \ \ \ \textcolor{keywordtype}{bool}\ operator>(\textcolor{keyword}{const}\ MATRIX\&\ m)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00253\ \ \ \ \ \textcolor{keywordtype}{bool}\ operator<(\textcolor{keyword}{const}\ MATRIX\&\ m)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00254\ \};}
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00256\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

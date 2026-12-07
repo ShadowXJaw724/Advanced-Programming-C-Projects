@@ -1,3 +1,6 @@
+/** @file Matrixes.cpp
+ * @brief Implementacja metod i operatorów klasy MATRIX.
+ */
 #include "Matrixes.h"
 #include <cstdlib>
 #include <algorithm>
@@ -31,6 +34,7 @@ MATRIX::MATRIX(const MATRIX& m) : n(0), cap(0), data(nullptr) {
 
 MATRIX& MATRIX::Allocate(int size) {
     if (size < 0) size = 0;
+    // Obliczenie wymaganej pojemności tablicy.
     int need = size * size;
     if (!data) {
         n = size;
@@ -79,6 +83,7 @@ MATRIX& MATRIX::Randomize(int x) {
     if (x <= 0) return *this;
     if (x > total) x = total;
 
+    // Losowanie różnych pozycji przez przetasowanie indeksów.
     vector<int> pos(total);
     for (int i = 0; i < total; ++i) pos[i] = i;
     for (int i = total - 1; i > 0; --i) {
@@ -155,6 +160,7 @@ MATRIX& MATRIX::operator+(MATRIX& m) {
 
 MATRIX& MATRIX::operator*(MATRIX& m) {
     if (!data || !m.data || n != m.n || n <= 0) return *this;
+    // Bufor wynikowy zapobiega nadpisaniu danych podczas mnożenia.
     unique_ptr<int[]> res = make_unique<int[]>(n * n);
     for (int i = 0; i < n * n; ++i) res[i] = 0;
     for (int r = 0; r < n; ++r)
@@ -236,6 +242,7 @@ MATRIX& MATRIX::operator*=(int a) {
 
 MATRIX& MATRIX::operator()(double d) {
     if (!data) return *this;
+    // Konwersja wartości na liczbę całkowitą.
     int p = (int)d;
     for (int i = 0; i < n * n; ++i) data[i] += p;
     return *this;
