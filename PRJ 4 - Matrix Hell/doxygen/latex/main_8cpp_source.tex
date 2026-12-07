@@ -1,0 +1,179 @@
+\doxysection{main.\+cpp}
+\label{main_8cpp_source}\index{C:/Users/ripja/Documents/[Resources] GitHub Stuff/Advanced Programming C Projects/PRJ 4 -\/ Matrix Hell/src/main.cpp@{C:/Users/ripja/Documents/[Resources] GitHub Stuff/Advanced Programming C Projects/PRJ 4 -\/ Matrix Hell/src/main.cpp}}
+\textbf{ Go to the documentation of this file.}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#include\ "{}Matrixes.h"{}}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <cstdlib>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <ctime>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keywordtype}{int}\ main()\ \{}
+\DoxyCodeLine{00013\ \ \ \ \ srand(\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\textcolor{keyword}{>}(time(\textcolor{keyword}{nullptr})));}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}===\ default\ ctor\ +\ Allocate\ ==="{}}\ <<\ endl;}
+\DoxyCodeLine{00016\ \ \ \ \ MATRIX\ m0;}
+\DoxyCodeLine{00017\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}empty\ matrix:\(\backslash\)n"{}}\ <<\ m0;}
+\DoxyCodeLine{00018\ \ \ \ \ m0.Allocate(3);}
+\DoxyCodeLine{00019\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}after\ Allocate(3)\ (should\ be\ zeros):\(\backslash\)n"{}}\ <<\ m0;}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{comment}{//\ shrink\ and\ re-\/grow\ to\ test\ the\ cap\ logic\ in\ Allocate()}}
+\DoxyCodeLine{00022\ \ \ \ \ m0.Allocate(2);}
+\DoxyCodeLine{00023\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}after\ Allocate(2)\ (reuses\ cap):\(\backslash\)n"{}}\ <<\ m0;}
+\DoxyCodeLine{00024\ \ \ \ \ m0.Allocate(4);}
+\DoxyCodeLine{00025\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}after\ Allocate(4)\ (grows\ past\ cap):\(\backslash\)n"{}}\ <<\ m0;}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{comment}{//\ negative\ size\ should\ clamp\ to\ 0\ safely}}
+\DoxyCodeLine{00027\ \ \ \ \ m0.Allocate(-\/2);}
+\DoxyCodeLine{00028\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}after\ Allocate(-\/2):\(\backslash\)n"{}}\ <<\ m0;}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n===\ size\ ctor\ +\ Insert\ /\ Show\ ==="{}}\ <<\ endl;}
+\DoxyCodeLine{00031\ \ \ \ \ MATRIX\ m1(3);}
+\DoxyCodeLine{00032\ \ \ \ \ m1.Insert(0,\ 0,\ 5).Insert(1,\ 2,\ 9).Insert(2,\ 1,\ -\/3);}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{//\ out-\/of-\/bounds\ Insert/Show\ should\ safely\ do\ nothing\ /\ return\ 0}}
+\DoxyCodeLine{00034\ \ \ \ \ m1.Insert(-\/1,\ 0,\ 99).Insert(0,\ 99,\ 99);}
+\DoxyCodeLine{00035\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}m1\ after\ Insert:\(\backslash\)n"{}}\ <<\ m1;}
+\DoxyCodeLine{00036\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Show(1,\ 2)\ =\ "{}}\ <<\ m1.Show(1,\ 2)\ <<\ \textcolor{stringliteral}{"{},\ out\ of\ bounds\ Show(5,\ 5)\ =\ "{}}\ <<\ m1.Show(5,\ 5)\ <<\ endl;}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n===\ array\ ctor\ +\ copy\ ctors\ ==="{}}\ <<\ endl;}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{int}\ raw3[9]\ =\ \{}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ 1,\ 2,\ 3,}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ 4,\ 5,\ 6,}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ 7,\ 8,\ 9}
+\DoxyCodeLine{00043\ \ \ \ \ \};}
+\DoxyCodeLine{00044\ \ \ \ \ MATRIX\ m2(3,\ raw3);}
+\DoxyCodeLine{00045\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}m2\ from\ array:\(\backslash\)n"{}}\ <<\ m2;}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{comment}{//\ non-\/const\ and\ const\ copy\ constructors\ both\ exist\ in\ the\ class}}
+\DoxyCodeLine{00048\ \ \ \ \ MATRIX\ copyNonConst(m2);}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keyword}{const}\ MATRIX\ constRefSource(m2);}
+\DoxyCodeLine{00050\ \ \ \ \ MATRIX\ copyConst(constRefSource);}
+\DoxyCodeLine{00051\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}copyNonConst:\(\backslash\)n"{}}\ <<\ copyNonConst;}
+\DoxyCodeLine{00052\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}copyConst:\(\backslash\)n"{}}\ <<\ copyConst;}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n===\ Reverse\ (transpose)\ ==="{}}\ <<\ endl;}
+\DoxyCodeLine{00055\ \ \ \ \ m2.Reverse();}
+\DoxyCodeLine{00056\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}m2\ after\ Reverse():\(\backslash\)n"{}}\ <<\ m2;}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{comment}{//\ reversing\ twice\ should\ put\ it\ back}}
+\DoxyCodeLine{00058\ \ \ \ \ m2.Reverse();}
+\DoxyCodeLine{00059\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}m2\ reversed\ again:\(\backslash\)n"{}}\ <<\ m2;}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n===\ Randomize()\ and\ Randomize(x)\ ==="{}}\ <<\ endl;}
+\DoxyCodeLine{00062\ \ \ \ \ MATRIX\ r1(3);}
+\DoxyCodeLine{00063\ \ \ \ \ r1.Randomize();}
+\DoxyCodeLine{00064\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Randomize()\ full\ 3x3:\(\backslash\)n"{}}\ <<\ r1;}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ MATRIX\ r2(4);}
+\DoxyCodeLine{00067\ \ \ \ \ r2.Randomize(5);\ \textcolor{comment}{//\ only\ 5\ non-\/zero\ cells\ out\ of\ 16}}
+\DoxyCodeLine{00068\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Randomize(5)\ on\ 4x4:\(\backslash\)n"{}}\ <<\ r2;}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n===\ Diagonal,\ DiagonalK,\ Columns,\ Row\ ==="{}}\ <<\ endl;}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{int}\ diagVals[3]\ =\ \{10,\ 20,\ 30\};}
+\DoxyCodeLine{00072\ \ \ \ \ MATRIX\ d1(3);}
+\DoxyCodeLine{00073\ \ \ \ \ d1.Diagonal(diagVals);}
+\DoxyCodeLine{00074\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Diagonal(int*):\(\backslash\)n"{}}\ <<\ d1;}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordtype}{int}\ kVals[2]\ =\ \{77,\ 88\};\ \textcolor{comment}{//\ for\ k=1\ on\ a\ 3x3\ there\ are\ 2\ entries\ above\ main\ diag}}
+\DoxyCodeLine{00077\ \ \ \ \ d1.DiagonalK(1,\ kVals);}
+\DoxyCodeLine{00078\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}DiagonalK(1,\ kVals):\(\backslash\)n"{}}\ <<\ d1;}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{int}\ colVals[3]\ =\ \{11,\ 22,\ 33\};}
+\DoxyCodeLine{00081\ \ \ \ \ d1.Columns(1,\ colVals);}
+\DoxyCodeLine{00082\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Columns(1,\ colVals):\(\backslash\)n"{}}\ <<\ d1;}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{int}\ rowVals[3]\ =\ \{4,\ 4,\ 4\};}
+\DoxyCodeLine{00085\ \ \ \ \ d1.Row(2,\ rowVals);}
+\DoxyCodeLine{00086\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Row(2,\ rowVals):\(\backslash\)n"{}}\ <<\ d1;}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n===\ pattern\ fill\ methods\ ==="{}}\ <<\ endl;}
+\DoxyCodeLine{00089\ \ \ \ \ MATRIX\ pat(4);}
+\DoxyCodeLine{00090\ \ \ \ \ pat.Diagonal();}
+\DoxyCodeLine{00091\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Diagonal()\ (identity):\(\backslash\)n"{}}\ <<\ pat;}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \ \ pat.UnDiagonal();}
+\DoxyCodeLine{00094\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}UnDiagonal()\ (strictly\ above\ main\ diag):\(\backslash\)n"{}}\ <<\ pat;}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \ \ \ \ pat.SubDiagonal();}
+\DoxyCodeLine{00097\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}SubDiagonal()\ (strictly\ below\ main\ diag):\(\backslash\)n"{}}\ <<\ pat;}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \ \ \ \ pat.Checkerboard();}
+\DoxyCodeLine{00100\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Checkerboard():\(\backslash\)n"{}}\ <<\ pat;}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n===\ matrix\ +\ matrix\ and\ matrix\ *\ matrix\ ==="{}}\ <<\ endl;}
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keywordtype}{int}\ aArr[4]\ =\ \{1,\ 2,\ 3,\ 4\};}
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keywordtype}{int}\ bArr[4]\ =\ \{2,\ 0,\ 1,\ 2\};}
+\DoxyCodeLine{00105\ \ \ \ \ MATRIX\ a(2,\ aArr);}
+\DoxyCodeLine{00106\ \ \ \ \ MATRIX\ b(2,\ bArr);}
+\DoxyCodeLine{00107\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}a:\(\backslash\)n"{}}\ <<\ a\ <<\ \textcolor{stringliteral}{"{}b:\(\backslash\)n"{}}\ <<\ b;}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{comment}{//\ note:\ operator+\ and\ operator*\ mutate\ *this\ in\ your\ implementation}}
+\DoxyCodeLine{00110\ \ \ \ \ MATRIX\ sumTest(a);}
+\DoxyCodeLine{00111\ \ \ \ \ sumTest\ +\ b;}
+\DoxyCodeLine{00112\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}a\ +\ b\ (mutates\ left\ operand):\(\backslash\)n"{}}\ <<\ sumTest;}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \ \ \ \ MATRIX\ mulTest(a);}
+\DoxyCodeLine{00115\ \ \ \ \ mulTest\ *\ b;}
+\DoxyCodeLine{00116\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}a\ *\ b\ (mutates\ left\ operand):\(\backslash\)n"{}}\ <<\ mulTest;}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n===\ scalar\ +,\ -\/,\ *\ (both\ orders)\ ==="{}}\ <<\ endl;}
+\DoxyCodeLine{00119\ \ \ \ \ MATRIX\ sc(2,\ aArr);}
+\DoxyCodeLine{00120\ \ \ \ \ sc\ +\ 10;}
+\DoxyCodeLine{00121\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}sc\ +\ 10:\(\backslash\)n"{}}\ <<\ sc;}
+\DoxyCodeLine{00122\ \ \ \ \ sc\ -\/\ 3;}
+\DoxyCodeLine{00123\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}sc\ -\/\ 3:\(\backslash\)n"{}}\ <<\ sc;}
+\DoxyCodeLine{00124\ \ \ \ \ sc\ *\ 2;}
+\DoxyCodeLine{00125\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}sc\ *\ 2:\(\backslash\)n"{}}\ <<\ sc;}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{comment}{//\ non-\/member\ friends:\ int\ op\ MATRIX}}
+\DoxyCodeLine{00128\ \ \ \ \ MATRIX\ leftAdd\ =\ 5\ +\ a;}
+\DoxyCodeLine{00129\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}5\ +\ a:\(\backslash\)n"{}}\ <<\ leftAdd;}
+\DoxyCodeLine{00130\ \ \ \ \ MATRIX\ leftMul\ =\ 3\ *\ a;}
+\DoxyCodeLine{00131\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}3\ *\ a:\(\backslash\)n"{}}\ <<\ leftMul;}
+\DoxyCodeLine{00132\ \ \ \ \ MATRIX\ leftSub\ =\ 10\ -\/\ a;}
+\DoxyCodeLine{00133\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}10\ -\/\ a:\(\backslash\)n"{}}\ <<\ leftSub;}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00135\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n===\ postfix\ ++\ /\ -\/-\/\ and\ +=\ /\ -\/=\ /\ *=\ ==="{}}\ <<\ endl;}
+\DoxyCodeLine{00136\ \ \ \ \ MATRIX\ opMat(2,\ aArr);}
+\DoxyCodeLine{00137\ \ \ \ \ opMat++;}
+\DoxyCodeLine{00138\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}after\ opMat++:\(\backslash\)n"{}}\ <<\ opMat;}
+\DoxyCodeLine{00139\ \ \ \ \ opMat-\/-\/;}
+\DoxyCodeLine{00140\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}after\ opMat-\/-\/:\(\backslash\)n"{}}\ <<\ opMat;}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \ \ \ \ opMat\ +=\ 5;}
+\DoxyCodeLine{00143\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}after\ +=\ 5:\(\backslash\)n"{}}\ <<\ opMat;}
+\DoxyCodeLine{00144\ \ \ \ \ opMat\ -\/=\ 2;}
+\DoxyCodeLine{00145\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}after\ -\/=\ 2:\(\backslash\)n"{}}\ <<\ opMat;}
+\DoxyCodeLine{00146\ \ \ \ \ opMat\ *=\ 3;}
+\DoxyCodeLine{00147\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}after\ *=\ 3:\(\backslash\)n"{}}\ <<\ opMat;}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n===\ operator()(double)\ ==="{}}\ <<\ endl;}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{comment}{//\ adds\ (int)d\ to\ every\ element}}
+\DoxyCodeLine{00151\ \ \ \ \ opMat(4.9);}
+\DoxyCodeLine{00152\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}after\ opMat(4.9)\ (adds\ 4):\(\backslash\)n"{}}\ <<\ opMat;}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n===\ comparison\ operators\ ==,\ >,\ <\ ==="{}}\ <<\ endl;}
+\DoxyCodeLine{00155\ \ \ \ \ MATRIX\ c1(2,\ aArr);}
+\DoxyCodeLine{00156\ \ \ \ \ MATRIX\ c2(2,\ aArr);}
+\DoxyCodeLine{00157\ \ \ \ \ MATRIX\ c3(2,\ bArr);}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}c1\ ==\ c2\ (expect\ 1):\ "{}}\ <<\ (c1\ ==\ c2)\ <<\ endl;}
+\DoxyCodeLine{00160\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}c1\ ==\ c3\ (expect\ 0):\ "{}}\ <<\ (c1\ ==\ c3)\ <<\ endl;}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{keywordtype}{int}\ bigArr[4]\ =\ \{10,\ 10,\ 10,\ 10\};}
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keywordtype}{int}\ smallArr[4]\ =\ \{1,\ 1,\ 1,\ 1\};}
+\DoxyCodeLine{00164\ \ \ \ \ MATRIX\ big(2,\ bigArr);}
+\DoxyCodeLine{00165\ \ \ \ \ MATRIX\ small(2,\ smallArr);}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00167\ \ \ \ \ \textcolor{comment}{//\ >\ and\ <\ require\ every\ element\ to\ satisfy\ the\ inequality}}
+\DoxyCodeLine{00168\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}big\ >\ small\ (expect\ 1):\ "{}}\ <<\ (big\ >\ small)\ <<\ endl;}
+\DoxyCodeLine{00169\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}small\ <\ big\ (expect\ 1):\ "{}}\ <<\ (small\ <\ big)\ <<\ endl;}
+\DoxyCodeLine{00170\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}c1\ >\ c3\ (mixed\ elements,\ expect\ 0):\ "{}}\ <<\ (c1\ >\ c3)\ <<\ endl;}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00173\ \}}
+
+\end{DoxyCode}
