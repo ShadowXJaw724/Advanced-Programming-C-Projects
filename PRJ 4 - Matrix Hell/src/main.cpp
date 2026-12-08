@@ -1,41 +1,40 @@
 #include "Matrixes.h"
 #include <iostream>
-#include <fstream>
-#include <vector>
 #include <cstdlib>
 #include <ctime>
-
-using namespace std;
 
 using namespace std;
 
 int main() {
     srand(static_cast<unsigned int>(time(nullptr)));
 
-    cout << "=== default ctor + Allocate ===" << endl;
+    // Constructors and memory allocation.
+    cout << "Constructors and memory allocation" << endl;
     MATRIX m0;
     cout << "empty matrix:\n" << m0;
     m0.Allocate(3);
     cout << "after Allocate(3) (should be zeros):\n" << m0;
 
-    // shrink and re-grow to test the cap logic in Allocate()
+    // Check whether allocated memory can be reused.
     m0.Allocate(2);
     cout << "after Allocate(2) (reuses cap):\n" << m0;
     m0.Allocate(4);
     cout << "after Allocate(4) (grows past cap):\n" << m0;
-    // negative size should clamp to 0 safely
+    // Test a negative size.
     m0.Allocate(-2);
     cout << "after Allocate(-2):\n" << m0;
 
-    cout << "\n=== size ctor + Insert / Show ===" << endl;
+    // Writing and reading elements.
+    cout << "\nWriting and reading elements" << endl;
     MATRIX m1(3);
     m1.Insert(0, 0, 5).Insert(1, 2, 9).Insert(2, 1, -3);
-    // out-of-bounds Insert/Show should safely do nothing / return 0
+    // Test invalid indices.
     m1.Insert(-1, 0, 99).Insert(0, 99, 99);
     cout << "m1 after Insert:\n" << m1;
     cout << "Show(1, 2) = " << m1.Show(1, 2) << ", out of bounds Show(5, 5) = " << m1.Show(5, 5) << endl;
 
-    cout << "\n=== array ctor + copy ctors ===" << endl;
+    // Construction from an array and copying.
+    cout << "\nConstruction from an array and copying" << endl;
     int raw3[9] = {
         1, 2, 3,
         4, 5, 6,
@@ -44,36 +43,39 @@ int main() {
     MATRIX m2(3, raw3);
     cout << "m2 from array:\n" << m2;
 
-    // non-const and const copy constructors both exist in the class
+    // Test both copy constructors.
     MATRIX copyNonConst(m2);
     const MATRIX constRefSource(m2);
     MATRIX copyConst(constRefSource);
     cout << "copyNonConst:\n" << copyNonConst;
     cout << "copyConst:\n" << copyConst;
 
-    cout << "\n=== Reverse (transpose) ===" << endl;
+    // Matrix transposition.
+    cout << "\nMatrix transposition" << endl;
     m2.Reverse();
     cout << "m2 after Reverse():\n" << m2;
-    // reversing twice should put it back
+    // A second transpose restores the original matrix.
     m2.Reverse();
     cout << "m2 reversed again:\n" << m2;
 
-    cout << "\n=== Randomize() and Randomize(x) ===" << endl;
+    // Random values.
+    cout << "\nRandom values" << endl;
     MATRIX r1(3);
     r1.Randomize();
     cout << "Randomize() full 3x3:\n" << r1;
 
     MATRIX r2(4);
-    r2.Randomize(5); // only 5 non-zero cells out of 16
+    r2.Randomize(5); // Randomizes 5 distinct positions.
     cout << "Randomize(5) on 4x4:\n" << r2;
 
-    cout << "\n=== Diagonal, DiagonalK, Columns, Row ===" << endl;
+    // Filling selected parts of a matrix.
+    cout << "\nFilling selected parts of a matrix" << endl;
     int diagVals[3] = {10, 20, 30};
     MATRIX d1(3);
     d1.Diagonal(diagVals);
     cout << "Diagonal(int*):\n" << d1;
 
-    int kVals[2] = {77, 88}; // for k=1 on a 3x3 there are 2 entries above main diag
+    int kVals[2] = {77, 88}; // Two elements on the upper diagonal.
     d1.DiagonalK(1, kVals);
     cout << "DiagonalK(1, kVals):\n" << d1;
 
@@ -85,7 +87,8 @@ int main() {
     d1.Row(2, rowVals);
     cout << "Row(2, rowVals):\n" << d1;
 
-    cout << "\n=== pattern fill methods ===" << endl;
+    // Matrix patterns.
+    cout << "\nMatrix patterns" << endl;
     MATRIX pat(4);
     pat.Diagonal();
     cout << "Diagonal() (identity):\n" << pat;
@@ -99,14 +102,15 @@ int main() {
     pat.Checkerboard();
     cout << "Checkerboard():\n" << pat;
 
-    cout << "\n=== matrix + matrix and matrix * matrix ===" << endl;
+    // Matrix arithmetic.
+    cout << "\nMatrix arithmetic" << endl;
     int aArr[4] = {1, 2, 3, 4};
     int bArr[4] = {2, 0, 1, 2};
     MATRIX a(2, aArr);
     MATRIX b(2, bArr);
     cout << "a:\n" << a << "b:\n" << b;
 
-    // note: operator+ and operator* mutate *this in your implementation
+    // Use copies because these operators modify the left operand.
     MATRIX sumTest(a);
     sumTest + b;
     cout << "a + b (mutates left operand):\n" << sumTest;
@@ -115,7 +119,8 @@ int main() {
     mulTest * b;
     cout << "a * b (mutates left operand):\n" << mulTest;
 
-    cout << "\n=== scalar +, -, * (both orders) ===" << endl;
+    // Scalar arithmetic.
+    cout << "\nScalar arithmetic" << endl;
     MATRIX sc(2, aArr);
     sc + 10;
     cout << "sc + 10:\n" << sc;
@@ -124,7 +129,7 @@ int main() {
     sc * 2;
     cout << "sc * 2:\n" << sc;
 
-    // non-member friends: int op MATRIX
+    // Scalar on the left side.
     MATRIX leftAdd = 5 + a;
     cout << "5 + a:\n" << leftAdd;
     MATRIX leftMul = 3 * a;
@@ -132,7 +137,8 @@ int main() {
     MATRIX leftSub = 10 - a;
     cout << "10 - a:\n" << leftSub;
 
-    cout << "\n=== postfix ++ / -- and += / -= / *= ===" << endl;
+    // Increment, decrement and compound operators.
+    cout << "\nIncrement, decrement and compound operators" << endl;
     MATRIX opMat(2, aArr);
     opMat++;
     cout << "after opMat++:\n" << opMat;
@@ -146,12 +152,14 @@ int main() {
     opMat *= 3;
     cout << "after *= 3:\n" << opMat;
 
-    cout << "\n=== operator()(double) ===" << endl;
-    // adds (int)d to every element
+    // Function call operator.
+    cout << "\nFunction call operator" << endl;
+    // Only the integer part is added.
     opMat(4.9);
     cout << "after opMat(4.9) (adds 4):\n" << opMat;
 
-    cout << "\n=== comparison operators ==, >, < ===" << endl;
+    // Matrix comparisons.
+    cout << "\nMatrix comparisons" << endl;
     MATRIX c1(2, aArr);
     MATRIX c2(2, aArr);
     MATRIX c3(2, bArr);
@@ -164,10 +172,49 @@ int main() {
     MATRIX big(2, bigArr);
     MATRIX small(2, smallArr);
 
-    // > and < require every element to satisfy the inequality
+    // Compare all corresponding elements.
     cout << "big > small (expect 1): " << (big > small) << endl;
     cout << "small < big (expect 1): " << (small < big) << endl;
     cout << "c1 > c3 (mixed elements, expect 0): " << (c1 > c3) << endl;
 
-    return 0;
+    // Automatic checks.
+    cout << "\nAutomatic checks" << endl;
+    int failures = 0;
+    auto check = [&](bool passed, const char* name) {
+        cout << name << ": " << (passed ? "PASS" : "FAIL") << endl;
+        if (!passed) ++failures;
+    };
+
+    // Check that changing a copy does not affect the original.
+    MATRIX original(2, aArr);
+    MATRIX copied(original);
+    copied.Insert(0, 0, 99);
+    check(original.Show(0, 0) == 1 && copied.Show(0, 0) == 99,
+          "Independent copy");
+
+    // Operations with different dimensions must leave the matrix unchanged.
+    MATRIX incompatible(3);
+    MATRIX unchanged(original);
+    unchanged + incompatible;
+    check(unchanged == original, "Addition with incompatible dimensions");
+    unchanged * incompatible;
+    check(unchanged == original, "Multiplication with incompatible dimensions");
+
+    // Test arithmetic and transposition on a 30x30 matrix.
+    MATRIX large(30);
+    large.Randomize();
+    MATRIX expected(large);
+    MATRIX identity(30);
+    identity.Diagonal();
+    large * identity;
+    check(large == expected, "30x30 multiplication by identity");
+    large.Reverse().Reverse();
+    check(large == expected, "30x30 double transpose");
+    MATRIX doubled(expected);
+    doubled *= 2;
+    large + expected;
+    check(large == doubled, "30x30 addition");
+
+    cout << "Additional test failures: " << failures << endl;
+    return failures == 0 ? 0 : 1;
 }
